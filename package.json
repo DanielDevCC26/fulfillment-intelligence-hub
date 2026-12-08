@@ -1,0 +1,33 @@
+{
+  "name": "fulfillment-intelligence-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma de inteligência logística, gestão de fulfillment, automação e inteligência artificial.",
+  "author": "Daniel Gonçalves Santana",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0 <23.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@10.9.9",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielDevCC26/fulfillment-intelligence-hub.git"
+  },
+  "keywords": [
+    "fulfillment",
+    "logistics",
+    "data-engineering",
+    "machine-learning",
+    "artificial-intelligence",
+    "automation",
+    "multi-tenant"
+  ],
+  "bugs": {
+    "url": "https://github.com/DanielDevCC26/fulfillment-intelligence-hub/issues"
+  },
+  "homepage": "https://github.com/DanielDevCC26/fulfillment-intelligence-hub#readme"
+}
