@@ -29,3 +29,27 @@ coverage/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Credenciais e certificados
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+service-account*.json
+
+# Bancos de dados locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos temporários
+tmp/
+temp/
+
+# Configurações locais de IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

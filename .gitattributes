@@ -1,0 +1,19 @@
+# Normalização de arquivos de texto
+* text=auto eol=lf
+
+# Scripts do Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Arquivos binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.parquet binary
+*.pkl binary
+*.joblib binary

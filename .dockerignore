@@ -1,0 +1,42 @@
+# Controle de versão
+.git
+
+# Dependências e ambientes virtuais
+**/node_modules
+**/.venv
+**/__pycache__
+
+# Credenciais
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/secrets
+**/credentials.json
+**/service-account*.json
+
+# Arquivos gerados
+**/.next
+**/dist
+**/build
+**/coverage
+**/.pytest_cache
+**/.ruff_cache
+**/*.pyc
+**/*.log
+
+# Infraestrutura local
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+
+# Configurações de IDE
+.vscode
+.idea
+
+# Arquivos temporários
+**/tmp
+**/temp
