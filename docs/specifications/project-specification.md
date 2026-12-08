@@ -1,385 +1,406 @@
 # Fulfillment Intelligence Hub
 
-## AI-Powered Logistics Platform
+## Plataforma de Gestão e Inteligência Logística com IA
 
-**Version:** 1.0.0
-**Status:** Planned
-**Author:** Daniel Gonçalves Santana
-**Target Release:** December 13, 2026
-**Project Budget:** BRL 0.00
+**Versão:** 1.0.0
+**Status:** Planejado
+**Autor:** Daniel Gonçalves Santana
+**Previsão de entrega:** 13/12/2026
+**Orçamento do projeto:** R$ 0,00
 
 ---
 
-## 1. Project Overview
+## 1. Visão geral do projeto
 
-Fulfillment Intelligence Hub (FIH) is an independent,
-AI-powered logistics management platform designed to
-simulate a modern multi-tenant fulfillment operation.
+O Fulfillment Intelligence Hub (FIH) é uma plataforma
+independente de gestão e inteligência logística,
+desenvolvida para simular uma operação moderna de
+fulfillment com múltiplas empresas clientes.
 
-The platform focuses on supplements, cosmetics, and
-nutraceuticals while maintaining an extensible architecture
-capable of supporting other industries.
+A plataforma tem como foco os segmentos de suplementos,
+cosméticos e nutracêuticos, mantendo uma arquitetura
+extensível para atender outros setores.
 
-The system integrates full-stack development, data
-engineering, business intelligence, machine learning,
-generative AI, workflow automation, and infrastructure
-management into a unified operational environment.
+O sistema integra desenvolvimento full stack, engenharia
+de dados, inteligência de negócios, aprendizado de máquina,
+inteligência artificial generativa, automação de processos
+e gerenciamento de infraestrutura em um ambiente
+operacional unificado.
 
-## 2. Project Objectives
+## 2. Objetivos do projeto
 
-- Centralize logistics operations and operational data.
-- Manage inventory, batches, and expiration dates.
-- Support B2B and B2C fulfillment operations.
-- Improve order accuracy and operational visibility.
-- Identify bottlenecks and operational risks.
-- Predict shipment delays and inventory shortages.
-- Automate operational workflows.
-- Provide evidence-based AI recommendations.
-- Ensure data isolation between tenants.
-- Demonstrate production-oriented engineering practices.
+- Centralizar operações e informações logísticas.
+- Gerenciar estoques, lotes e datas de validade.
+- Atender operações de fulfillment B2B e B2C.
+- Melhorar a assertividade dos pedidos e a visibilidade
+  operacional.
+- Identificar gargalos e riscos operacionais.
+- Prever atrasos e rupturas de estoque.
+- Automatizar processos operacionais.
+- Fornecer recomendações de IA fundamentadas em evidências.
+- Garantir o isolamento de dados entre empresas clientes.
+- Demonstrar práticas de engenharia de software
+  orientadas a ambientes de produção.
 
-## 3. Project Constraints
+## 3. Restrições do projeto
 
-- Zero financial cost.
-- No paid APIs or subscriptions.
-- No cloud resources that may generate charges.
-- Local-first execution.
-- Synthetic data only.
-- No access to proprietary company systems.
-- No unauthorized use of corporate branding.
-- Automated testing throughout development.
-- Code stability over implementation speed.
-- No scope reductions without explicit approval.
+- Orçamento financeiro de R$ 0,00.
+- Proibição de APIs e assinaturas pagas.
+- Proibição de recursos em nuvem que possam gerar cobranças.
+- Execução prioritariamente local.
+- Utilização exclusiva de dados sintéticos.
+- Nenhum acesso a sistemas proprietários de empresas.
+- Nenhuma utilização não autorizada de marcas corporativas.
+- Testes automatizados durante todo o desenvolvimento.
+- Estabilidade do código acima da velocidade de implementação.
+- Nenhuma redução de escopo sem aprovação explícita.
+- Documentação técnica e interface em português.
+- Commits em inglês seguindo Conventional Commits.
 
-## 4. Functional Requirements
+## 4. Requisitos funcionais
 
-### FR-01 — Multi-Tenant Management
+### RF-01 — Gestão multicliente
 
-- Register and manage multiple client brands.
-- Manage users and organizational roles.
-- Enforce tenant-level data isolation.
-- Provide role-based access control.
-- Maintain auditable user activity.
+- Cadastrar e gerenciar diferentes marcas clientes.
+- Gerenciar usuários e funções organizacionais.
+- Garantir o isolamento de dados entre empresas.
+- Implementar controle de acesso baseado em funções.
+- Manter registros auditáveis das atividades dos usuários.
 
-### FR-02 — Warehouse Management
+### RF-02 — Gestão de armazéns
 
-- Register warehouses and storage locations.
-- Track storage capacity and occupancy.
-- Manage inbound and outbound inventory movements.
-- Monitor available, reserved, and in-transit inventory.
-- Identify inventory discrepancies.
+- Cadastrar armazéns e endereços de armazenamento.
+- Monitorar capacidade e ocupação.
+- Gerenciar movimentações de entrada e saída.
+- Monitorar estoque disponível, reservado e em trânsito.
+- Identificar divergências de inventário.
 
-### FR-03 — Batch and Expiration Management
+### RF-03 — Gestão de lotes e validades
 
-- Track product batches and expiration dates.
-- Implement FEFO inventory allocation.
-- Prevent allocation of expired or blocked inventory.
-- Generate expiration alerts.
-- Maintain product traceability.
-- Simulate regulatory documentation records.
+- Rastrear lotes e datas de validade.
+- Implementar a estratégia FEFO, priorizando produtos
+  com vencimento mais próximo.
+- Impedir a alocação de produtos vencidos ou bloqueados.
+- Gerar alertas de vencimento.
+- Manter a rastreabilidade dos produtos.
+- Simular registros de documentação regulatória.
 
-### FR-04 — Order Management
+### RF-04 — Gestão de pedidos
 
-- Support B2B and B2C orders.
-- Track order lifecycle events.
-- Reserve inventory during order processing.
-- Manage picking, packing, and shipping.
-- Support cancellations and returns.
-- Maintain order status history.
+- Atender pedidos B2B e B2C.
+- Acompanhar o ciclo de vida dos pedidos.
+- Reservar estoque durante o processamento.
+- Gerenciar separação, embalagem e expedição.
+- Processar cancelamentos e devoluções.
+- Manter o histórico de alterações de status.
 
-### FR-05 — External Integrations
+### RF-05 — Integrações externas
 
-- Simulate marketplace integrations.
-- Simulate e-commerce and ERP integrations.
-- Receive orders through REST APIs and webhooks.
-- Process shipment tracking events.
-- Implement idempotent event processing.
-- Implement transactional outbox messaging.
-- Handle integration failures and retries.
+- Simular integrações com marketplaces.
+- Simular integrações com plataformas de comércio
+  eletrônico e sistemas ERP.
+- Receber pedidos por APIs REST e webhooks.
+- Processar eventos de rastreamento.
+- Implementar processamento idempotente de eventos.
+- Implementar o padrão Transactional Outbox.
+- Tratar falhas de integração e novas tentativas.
 
-### FR-06 — Customized Packaging
+### RF-06 — Personalização de embalagens
 
-- Configure packaging rules by client brand.
-- Manage kits, bundles, and promotional gifts.
-- Validate kit component availability.
-- Support customized unboxing requirements.
-- Track packaging materials and consumption.
+- Configurar regras de embalagem por marca.
+- Gerenciar kits, combos e brindes promocionais.
+- Validar a disponibilidade dos componentes dos kits.
+- Atender requisitos personalizados de unboxing.
+- Monitorar materiais de embalagem e seu consumo.
 
-### FR-07 — Quality Control
+### RF-07 — Controle de qualidade
 
-- Validate orders before shipment.
-- Compare expected and picked items.
-- Record quality inspection results.
-- Track damaged and incorrect products.
-- Manage returns and customer complaints.
-- Calculate order accuracy indicators.
+- Validar pedidos antes da expedição.
+- Comparar itens esperados com itens separados.
+- Registrar resultados das inspeções de qualidade.
+- Monitorar produtos avariados e incorretos.
+- Gerenciar devoluções e reclamações.
+- Calcular indicadores de assertividade dos pedidos.
 
-### FR-08 — Shipping Management
+### RF-08 — Gestão de expedição
 
-- Register simulated carriers.
-- Compare shipping costs and estimated delivery times.
-- Select carriers according to configurable rules.
-- Track shipment lifecycle events.
-- Monitor dispatch and delivery deadlines.
-- Identify shipments at risk of delay.
+- Cadastrar transportadoras simuladas.
+- Comparar custos de frete e prazos estimados.
+- Selecionar transportadoras por regras configuráveis.
+- Acompanhar o ciclo de vida das remessas.
+- Monitorar prazos de expedição e entrega.
+- Identificar remessas com risco de atraso.
 
-### FR-09 — Operational Analytics
+### RF-09 — Inteligência operacional
 
-- Provide interactive operational dashboards.
-- Monitor order volume and processing times.
-- Analyze inventory turnover and occupancy.
-- Calculate fulfillment and shipping costs.
-- Monitor carrier performance.
-- Analyze returns, complaints, and inventory losses.
-- Compare operational results against defined targets.
+- Disponibilizar dashboards operacionais interativos.
+- Monitorar volume e tempo de processamento dos pedidos.
+- Analisar giro de estoque e ocupação dos armazéns.
+- Calcular custos de fulfillment e transporte.
+- Monitorar desempenho das transportadoras.
+- Analisar devoluções, reclamações e perdas de estoque.
+- Comparar resultados operacionais com metas definidas.
 
-### FR-10 — Machine Learning
+### RF-10 — Aprendizado de máquina
 
-- Predict shipment delay risk.
-- Forecast product demand.
-- Identify potential inventory shortages.
-- Simulate viral sales campaigns.
-- Evaluate predictive model performance.
-- Document model limitations and data assumptions.
+- Prever riscos de atraso nas remessas.
+- Realizar previsões de demanda.
+- Identificar potenciais rupturas de estoque.
+- Simular campanhas de vendas virais.
+- Avaliar o desempenho dos modelos preditivos.
+- Documentar limitações dos modelos e premissas dos dados.
 
-### FR-11 — Generative AI Assistant
+### RF-11 — Assistente de inteligência artificial
 
-- Provide a natural-language operational assistant.
-- Execute controlled, read-only data queries.
-- Retrieve information through approved tools.
-- Expose operational tools through MCP.
-- Validate structured responses using Zod.
-- Provide evidence and source references.
-- Require human approval for sensitive actions.
-- Support provider-independent AI architecture.
-- Record model latency and token usage when available.
-- Evaluate response quality and factual accuracy.
+- Disponibilizar um assistente operacional em linguagem
+  natural.
+- Executar consultas controladas e somente para leitura.
+- Recuperar informações por ferramentas autorizadas.
+- Disponibilizar ferramentas operacionais por MCP.
+- Validar respostas estruturadas utilizando Zod.
+- Apresentar evidências e referências das informações.
+- Exigir aprovação humana para ações sensíveis.
+- Manter arquitetura independente de provedores de IA.
+- Registrar latência e utilização de tokens quando
+  essas informações estiverem disponíveis.
+- Avaliar qualidade e precisão factual das respostas.
 
-### FR-12 — Workflow Automation
+### RF-12 — Automação de processos
 
-- Implement local n8n workflows.
-- Generate inventory shortage alerts.
-- Generate batch expiration alerts.
-- Generate shipment delay alerts.
-- Produce operational reports.
-- Process approval workflows.
-- Record workflow execution results.
-- Handle failed executions and retries.
+- Implementar workflows locais com n8n.
+- Gerar alertas de ruptura de estoque.
+- Gerar alertas de vencimento de lotes.
+- Gerar alertas de atrasos.
+- Produzir relatórios operacionais.
+- Processar fluxos de aprovação humana.
+- Registrar resultados das execuções.
+- Tratar falhas e novas tentativas.
 
-## 5. Non-Functional Requirements
+## 5. Requisitos não funcionais
 
-### NFR-01 — Security
+### RNF-01 — Segurança
 
-- Role-based access control (RBAC).
-- PostgreSQL row-level security (RLS).
-- Secure authentication.
-- Password hashing.
-- Input validation.
-- Environment-based secret management.
-- Tenant isolation.
-- Audit logging.
+- Controle de acesso baseado em funções (RBAC).
+- Segurança em nível de linha no PostgreSQL (RLS).
+- Autenticação segura.
+- Armazenamento de senhas por meio de hash.
+- Validação dos dados de entrada.
+- Gerenciamento de segredos por variáveis de ambiente.
+- Isolamento de dados entre empresas.
+- Registros de auditoria.
 
-### NFR-02 — Reliability
+### RNF-02 — Confiabilidade
 
-- Transactional database operations.
-- Consistent inventory allocation.
-- Idempotent integration processing.
-- Structured error handling.
-- Automated recovery and retry mechanisms.
+- Operações transacionais no banco de dados.
+- Consistência na alocação de estoque.
+- Processamento idempotente de integrações.
+- Tratamento estruturado de erros.
+- Mecanismos automatizados de recuperação e novas
+  tentativas.
 
-### NFR-03 — Maintainability
+### RNF-03 — Manutenibilidade
 
-- Modular application architecture.
-- Type-safe application development.
-- Consistent naming conventions.
-- Documented architectural decisions.
-- Separation of business logic and infrastructure.
-- Conventional Commits.
+- Arquitetura modular.
+- Desenvolvimento com segurança de tipos.
+- Convenções consistentes de nomenclatura.
+- Documentação das decisões arquiteturais.
+- Separação entre regras de negócio e infraestrutura.
+- Utilização de Conventional Commits.
 
-### NFR-04 — Testability
+### RNF-04 — Testabilidade
 
-- Unit tests.
-- Integration tests.
-- End-to-end tests.
-- Database security tests.
-- Data quality tests.
-- Machine learning evaluation.
-- AI response validation.
+- Testes unitários.
+- Testes de integração.
+- Testes de ponta a ponta.
+- Testes de segurança do banco de dados.
+- Testes de qualidade dos dados.
+- Avaliação dos modelos de aprendizado de máquina.
+- Validação das respostas de inteligência artificial.
 
-### NFR-05 — Usability
+### RNF-05 — Usabilidade
 
-- Responsive administrative interface.
-- Consistent visual identity.
-- Accessible navigation.
-- Interactive dashboards.
-- Clear operational feedback.
-- Loading, empty, and error states.
+- Interface administrativa responsiva.
+- Identidade visual consistente.
+- Navegação acessível.
+- Dashboards interativos.
+- Feedback operacional claro.
+- Estados de carregamento, ausência de dados e erros.
+- Interface em português brasileiro.
 
-### NFR-06 — Observability
+### RNF-06 — Observabilidade
 
-- Structured application logs.
-- API request monitoring.
-- Workflow execution history.
-- Data pipeline execution logs.
-- AI interaction monitoring.
-- Operational audit trails.
+- Logs estruturados da aplicação.
+- Monitoramento das requisições da API.
+- Histórico de execução dos workflows.
+- Logs de execução dos pipelines de dados.
+- Monitoramento das interações com a IA.
+- Trilhas de auditoria operacional.
 
-### NFR-07 — Portability
+### RNF-07 — Portabilidade
 
-- Containerized local environment.
-- Reproducible installation.
-- Documented environment variables.
-- Infrastructure as code.
-- Cloud-ready architecture without paid deployment.
+- Ambiente local conteinerizado.
+- Instalação reproduzível.
+- Variáveis de ambiente documentadas.
+- Infraestrutura como código.
+- Arquitetura preparada para nuvem, sem implantação paga.
 
-## 6. Technology Stack
+## 6. Stack tecnológica
 
-| Layer | Technology |
+| Camada | Tecnologia |
 | --- | --- |
-| Frontend | React, Next.js, TypeScript |
-| Backend | Node.js, Fastify, TypeScript |
-| Database | PostgreSQL |
+| Front-end | React, Next.js, TypeScript |
+| Back-end | Node.js, Fastify, TypeScript |
+| Banco de dados | PostgreSQL |
 | ORM | Prisma |
-| Validation | Zod |
-| Data Engineering | Python, Pandas, SQL |
-| Machine Learning | Scikit-learn |
-| Generative AI | Ollama, AI SDK |
-| Agent Tools | Model Context Protocol |
-| Automation | n8n Community Edition |
-| Authorization | RBAC, PostgreSQL RLS |
-| Event Integration | Transactional Outbox |
-| Infrastructure | Docker, Terraform |
+| Validação | Zod |
+| Engenharia de dados | Python, Pandas, SQL |
+| Aprendizado de máquina | Scikit-learn |
+| IA generativa | Ollama, AI SDK |
+| Ferramentas para agentes | Model Context Protocol |
+| Automação | n8n Community Edition |
+| Autorização | RBAC, PostgreSQL RLS |
+| Integração de eventos | Transactional Outbox |
+| Infraestrutura | Docker, Terraform |
 | CI/CD | GitHub Actions |
-| Testing | Vitest, Playwright, Pytest |
-| Version Control | Git, GitHub |
-| Development Environment | VS Code, PowerShell |
+| Testes | Vitest, Playwright, Pytest |
+| Versionamento | Git, GitHub |
+| Ambiente de desenvolvimento | VS Code, PowerShell |
 
-## 7. Data Architecture
+## 7. Arquitetura de dados
 
-The analytical data architecture consists of three layers.
+A arquitetura analítica é organizada em três camadas.
 
 ### Raw
 
-Stores original ingested records and integration events.
+Armazena registros originais recebidos pelas integrações
+e eventos de ingestão.
 
 ### Trusted
 
-Stores validated, cleaned, normalized, and deduplicated
-records.
+Armazena registros validados, tratados, normalizados
+e deduplicados.
 
 ### Refined
 
-Stores business-ready datasets, aggregated indicators,
-analytical views, and machine learning features.
+Armazena conjuntos de dados preparados para o negócio,
+indicadores agregados, visões analíticas e atributos
+utilizados pelos modelos de aprendizado de máquina.
 
-Operational transactions must remain consistent and
-separated from analytical processing responsibilities.
+As transações operacionais devem permanecer consistentes
+e separadas das responsabilidades de processamento
+analítico.
 
-## 8. Operational Business Rules
+## 8. Regras de negócio
 
-- Expired products cannot be shipped.
-- Eligible inventory must follow FEFO allocation.
-- Inventory quantities cannot become negative.
-- Orders cannot be shipped without quality approval.
-- Tenant data cannot be accessed by unauthorized users.
-- Duplicate integration events cannot create duplicate orders.
-- Kits require availability of all required components.
-- Sensitive AI-generated actions require human approval.
-- AI responses must distinguish evidence from assumptions.
-- Operational changes must generate auditable records.
-- Returns must undergo inspection before inventory reintegration.
+- Produtos vencidos não podem ser expedidos.
+- Estoques elegíveis devem seguir a estratégia FEFO.
+- Quantidades de estoque não podem ficar negativas.
+- Pedidos não podem ser expedidos sem aprovação de qualidade.
+- Dados de empresas não podem ser acessados por usuários
+  sem autorização.
+- Eventos duplicados não podem gerar pedidos duplicados.
+- Kits exigem disponibilidade de todos os componentes.
+- Ações sensíveis sugeridas pela IA exigem aprovação humana.
+- Respostas da IA devem distinguir evidências de suposições.
+- Alterações operacionais devem gerar registros auditáveis.
+- Devoluções devem passar por inspeção antes da
+  reintegração ao estoque.
 
-## 9. Key Performance Indicators
+## 9. Indicadores-chave de desempenho
 
-| KPI | Reference Target |
+| Indicador | Meta de referência |
 | --- | --- |
-| Order accuracy | 99.6% |
-| Orders dispatched within 24 hours | 92% |
-| Expired product shipments | 0 |
-| Unauthorized cross-tenant access | 0 |
-| Duplicate orders from repeated events | 0 |
+| Assertividade dos pedidos | 99,6% |
+| Pedidos expedidos em até 24 horas | 92% |
+| Expedições de produtos vencidos | 0 |
+| Acessos indevidos entre empresas | 0 |
+| Pedidos duplicados por eventos repetidos | 0 |
 
-Reference targets are simulation benchmarks, not verified
-performance results of the developed platform.
+As metas são referências para a operação simulada,
+não resultados comprovados da plataforma desenvolvida.
 
-Additional indicators:
+Indicadores adicionais:
 
-- On-time delivery rate.
-- Average fulfillment time.
-- Inventory accuracy.
-- Inventory turnover.
-- Warehouse occupancy.
-- Stockout rate.
-- Return rate.
-- Complaint rate.
-- Cost per order.
-- Carrier performance.
-- Forecast accuracy.
-- AI response accuracy.
-- Workflow execution success rate.
+- Taxa de entregas no prazo.
+- Tempo médio de fulfillment.
+- Acuracidade do estoque.
+- Giro de estoque.
+- Ocupação dos armazéns.
+- Taxa de ruptura de estoque.
+- Taxa de devoluções.
+- Taxa de reclamações.
+- Custo por pedido.
+- Desempenho das transportadoras.
+- Precisão das previsões.
+- Precisão das respostas da IA.
+- Taxa de sucesso dos workflows.
 
-## 10. Development Methodology
+## 10. Metodologia de desenvolvimento
 
-The project follows Spec-Driven Development.
+O projeto segue a metodologia Spec-Driven Development,
+ou desenvolvimento orientado por especificações.
 
-Development workflow:
+Fluxo de desenvolvimento:
 
-1. Define the specification.
-2. Establish acceptance criteria.
-3. Document architectural decisions.
-4. Implement the functionality.
-5. Execute automated and manual tests.
-6. Validate the results.
-7. Create an atomic Conventional Commit.
-8. Update project documentation.
+1. Definir a especificação.
+2. Estabelecer critérios de aceitação.
+3. Documentar decisões arquiteturais.
+4. Implementar a funcionalidade.
+5. Executar testes automatizados e manuais.
+6. Validar os resultados.
+7. Realizar um commit atômico em inglês.
+8. Atualizar a documentação do projeto.
 
-No functionality is considered complete without validation.
+Nenhuma funcionalidade será considerada concluída
+sem validação.
 
-## 11. Definition of Done
+## 11. Definição de pronto
 
-A feature is considered complete when:
+Uma funcionalidade será considerada concluída quando:
 
-- Functional requirements are satisfied.
-- Acceptance criteria are met.
-- Relevant automated tests pass.
-- Security requirements are validated.
-- Error scenarios are handled.
-- Documentation is updated.
-- Changes are committed to version control.
-- No financial cost is introduced.
+- Os requisitos funcionais forem atendidos.
+- Os critérios de aceitação forem satisfeitos.
+- Os testes automatizados relevantes forem aprovados.
+- Os requisitos de segurança forem validados.
+- Os cenários de erro forem tratados.
+- A documentação estiver atualizada.
+- As alterações estiverem versionadas.
+- Nenhum custo financeiro for introduzido.
 
-## 12. Final Deliverables
+## 12. Entregáveis finais
 
-- Complete source code repository.
-- Functional full-stack application.
-- PostgreSQL database and migrations.
-- Synthetic logistics dataset.
-- Data engineering pipelines.
-- Operational analytics dashboards.
-- Machine learning models.
-- Generative AI assistant.
-- MCP server and operational tools.
-- n8n automation workflows.
-- Automated test suites.
-- Docker configuration.
-- Terraform infrastructure definitions.
-- GitHub Actions workflows.
-- API documentation.
-- Architecture diagrams.
-- Architecture Decision Records.
-- Installation and execution guide.
-- Professional README.
-- Demonstration video.
+- Repositório completo do código-fonte.
+- Aplicação full stack funcional.
+- Banco PostgreSQL e migrations.
+- Conjunto de dados logísticos sintéticos.
+- Pipelines de engenharia de dados.
+- Dashboards de inteligência operacional.
+- Modelos de aprendizado de máquina.
+- Assistente de inteligência artificial generativa.
+- Servidor MCP e ferramentas operacionais.
+- Workflows de automação com n8n.
+- Suítes de testes automatizados.
+- Configuração Docker.
+- Definições de infraestrutura Terraform.
+- Workflows do GitHub Actions.
+- Documentação das APIs.
+- Diagramas de arquitetura.
+- Registros de decisões arquiteturais.
+- Guia de instalação e execução.
+- README profissional.
+- Vídeo demonstrativo.
 
-## 13. Disclaimer
+## 13. Aviso de independência
 
-This project is an independent educational and professional
-portfolio initiative.
+Este projeto é uma iniciativa independente de caráter
+educacional e profissional, destinada à composição
+de portfólio.
 
-It uses synthetic data and simulated integrations.
+Utiliza dados sintéticos e integrações simuladas.
 
-It is not affiliated with, endorsed by, or operated by any
-real fulfillment company.
+Não possui vínculo, endosso ou operação por parte
+de qualquer empresa real de fulfillment.
 
-Regulatory workflows are simulations and do not constitute
-official regulatory certification or compliance validation.
+Os processos regulatórios são simulados e não
+constituem certificação oficial ou comprovação de
+conformidade regulatória.

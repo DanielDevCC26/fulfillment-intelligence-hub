@@ -1,74 +1,76 @@
-# System Architecture
+# Arquitetura do Sistema
 
 ## Fulfillment Intelligence Hub
 
-**Version:** 1.0.0
-**Status:** Proposed
-**Architecture:** Modular Monolith with Supporting Services
-**Repository Strategy:** Monorepo
-**Deployment Strategy:** Local-first
+**Versão:** 1.0.0
+**Status:** Proposta
+**Arquitetura:** Monólito modular com serviços auxiliares
+**Estratégia de repositório:** Monorepo
+**Estratégia de implantação:** Execução prioritariamente local
 
 ---
 
-## 1. Architecture Overview
+## 1. Visão geral da arquitetura
 
-Fulfillment Intelligence Hub adopts a modular,
-local-first architecture designed to integrate
-operational logistics management, data engineering,
-machine learning, generative AI, and workflow automation.
+O Fulfillment Intelligence Hub adota uma arquitetura
+modular, com execução prioritariamente local, projetada
+para integrar gestão logística operacional, engenharia
+de dados, aprendizado de máquina, inteligência artificial
+generativa e automação de processos.
 
-The system prioritizes maintainability, reliability,
-security, reproducibility, and zero financial cost.
+O sistema prioriza manutenibilidade, confiabilidade,
+segurança, reprodutibilidade e custo financeiro zero.
 
-The operational backend follows a modular monolith
-approach, supported by dedicated data processing,
-AI tooling, and automation services.
+O back-end operacional segue uma arquitetura de monólito
+modular, apoiada por componentes dedicados ao processamento
+de dados, ferramentas de IA e automação.
 
-## 2. Architecture Principles
+## 2. Princípios arquiteturais
 
-- Separation of concerns.
-- Modular business domains.
-- Explicit service boundaries.
-- Type-safe communication.
-- Transactional consistency.
-- Tenant-level data isolation.
-- Secure-by-default implementation.
-- Local-first infrastructure.
-- Provider-independent AI integration.
-- Automated testing.
-- Observable application behavior.
-- Reproducible development environments.
+- Separação de responsabilidades.
+- Domínios de negócio modulares.
+- Limites explícitos entre serviços.
+- Comunicação com segurança de tipos.
+- Consistência transacional.
+- Isolamento de dados entre empresas.
+- Segurança por padrão.
+- Infraestrutura prioritariamente local.
+- Integração de IA independente de provedor.
+- Testes automatizados.
+- Observabilidade da aplicação.
+- Ambientes de desenvolvimento reproduzíveis.
 
-## 3. System Components
+## 3. Componentes do sistema
 
-### 3.1 Frontend Application
+### 3.1 Aplicação front-end
 
-Technologies:
+Tecnologias:
 
 - Next.js
 - React
 - TypeScript
 
-Responsibilities:
+Responsabilidades:
 
-- Authentication interface.
-- Operational management dashboards.
-- Inventory and warehouse management.
-- Order lifecycle visualization.
-- Quality control interfaces.
-- Shipping management.
-- Client portal.
-- AI assistant interface.
-- Administrative settings.
+- Interface de autenticação.
+- Dashboards de gestão operacional.
+- Gestão de estoques e armazéns.
+- Visualização do ciclo de vida dos pedidos.
+- Interfaces de controle de qualidade.
+- Gestão de expedição.
+- Portal do cliente.
+- Interface do assistente de IA.
+- Configurações administrativas.
 
-The frontend communicates with the backend through
-authenticated REST APIs.
+O front-end se comunica com o back-end por meio
+de APIs REST autenticadas.
 
-Direct database access from the frontend is prohibited.
+O acesso direto ao banco de dados pelo front-end
+é proibido.
 
-### 3.2 Backend Application
+### 3.2 Aplicação back-end
 
-Technologies:
+Tecnologias:
 
 - Node.js
 - TypeScript
@@ -76,422 +78,433 @@ Technologies:
 - Prisma
 - Zod
 
-Responsibilities:
+Responsabilidades:
 
-- REST API endpoints.
-- Authentication and authorization.
-- Business rule enforcement.
-- Inventory allocation.
-- Order lifecycle management.
-- Tenant context management.
-- Integration event processing.
-- Transactional outbox.
-- Audit logging.
-- Structured input validation.
+- Endpoints de API REST.
+- Autenticação e autorização.
+- Aplicação das regras de negócio.
+- Alocação de estoque.
+- Gestão do ciclo de vida dos pedidos.
+- Gerenciamento do contexto da empresa cliente.
+- Processamento de eventos de integração.
+- Transactional Outbox.
+- Registros de auditoria.
+- Validação estruturada dos dados de entrada.
 
-The backend is organized into independent business
-modules within a single deployable application.
+O back-end é organizado em módulos de negócio
+independentes dentro de uma única aplicação implantável.
 
-### 3.3 Database
+### 3.3 Banco de dados
 
-Technology:
+Tecnologia:
 
 - PostgreSQL
 
-Responsibilities:
+Responsabilidades:
 
-- Operational data persistence.
-- Transactional consistency.
-- Relational integrity.
-- Tenant-level isolation.
-- Row-level security.
-- Audit trails.
-- Analytical data storage.
-- Integration event persistence.
+- Persistência dos dados operacionais.
+- Consistência transacional.
+- Integridade relacional.
+- Isolamento de dados entre empresas.
+- Segurança em nível de linha.
+- Trilhas de auditoria.
+- Armazenamento de dados analíticos.
+- Persistência de eventos de integração.
 
-Database schemas:
+Schemas do banco de dados:
 
 - operational
 - raw
 - trusted
 - refined
 
-Operational transactions are separated from analytical
-processing responsibilities.
+As transações operacionais são separadas das
+responsabilidades de processamento analítico.
 
-Prisma manages application-level database access.
+O Prisma gerencia o acesso ao banco de dados
+no nível da aplicação.
 
-Native PostgreSQL migrations implement database
-features that require direct SQL configuration.
+Migrations com SQL nativo implementam funcionalidades
+específicas do PostgreSQL que exigem configuração direta.
 
-### 3.4 Data Engineering
+### 3.4 Engenharia de dados
 
-Technologies:
+Tecnologias:
 
 - Python
 - Pandas
 - SQL
 
-Responsibilities:
+Responsabilidades:
 
-- Synthetic data generation.
-- Data ingestion.
-- Data validation.
-- Data cleaning.
-- Deduplication.
-- Data transformation.
-- Analytical aggregation.
-- Data quality monitoring.
+- Geração de dados sintéticos.
+- Ingestão de dados.
+- Validação de dados.
+- Limpeza de dados.
+- Deduplicação.
+- Transformação de dados.
+- Agregação analítica.
+- Monitoramento da qualidade dos dados.
 
-Data processing follows the Raw, Trusted, and
-Refined architecture.
+O processamento segue a arquitetura Raw, Trusted
+e Refined.
 
-### 3.5 Machine Learning
+### 3.5 Aprendizado de máquina
 
-Technologies:
+Tecnologias:
 
 - Python
 - Pandas
 - Scikit-learn
 
-Responsibilities:
+Responsabilidades:
 
-- Shipment delay prediction.
-- Demand forecasting.
-- Inventory shortage prediction.
-- Feature engineering.
-- Model training.
-- Model evaluation.
-- Model versioning.
-- Prediction persistence.
+- Previsão de atrasos nas remessas.
+- Previsão de demanda.
+- Previsão de rupturas de estoque.
+- Engenharia de atributos.
+- Treinamento dos modelos.
+- Avaliação dos modelos.
+- Versionamento dos modelos.
+- Persistência das previsões.
 
-Models must be evaluated using appropriate validation
-strategies and documented performance metrics.
+Os modelos devem ser avaliados utilizando estratégias
+de validação apropriadas e métricas de desempenho
+documentadas.
 
-Synthetic data limitations must be explicitly recorded.
+As limitações dos dados sintéticos devem ser
+explicitamente registradas.
 
-### 3.6 Generative AI
+### 3.6 Inteligência artificial generativa
 
-Technologies:
+Tecnologias:
 
 - Ollama
 - AI SDK
 - Zod
 - Model Context Protocol
 
-Responsibilities:
+Responsabilidades:
 
-- Natural-language operational assistance.
-- Controlled tool execution.
-- Evidence-based recommendations.
-- Structured response generation.
-- Operational risk identification.
-- Human approval requests.
-- AI response evaluation.
-- Model usage monitoring.
+- Assistência operacional em linguagem natural.
+- Execução controlada de ferramentas.
+- Recomendações fundamentadas em evidências.
+- Geração de respostas estruturadas.
+- Identificação de riscos operacionais.
+- Solicitações de aprovação humana.
+- Avaliação das respostas da IA.
+- Monitoramento da utilização dos modelos.
 
-The AI assistant must not receive unrestricted
-database access.
+O assistente de IA não deve possuir acesso
+irrestrito ao banco de dados.
 
-Operational information is retrieved through approved,
-tenant-aware tools.
+As informações operacionais são recuperadas por
+ferramentas autorizadas que respeitam o contexto
+da empresa cliente.
 
-Sensitive actions require explicit human approval.
+Ações sensíveis exigem aprovação humana explícita.
 
-AI provider interfaces must remain independent from
-specific model implementations.
+As interfaces dos provedores de IA devem permanecer
+independentes de implementações específicas de modelos.
 
-### 3.7 Workflow Automation
+### 3.7 Automação de processos
 
-Technology:
+Tecnologia:
 
 - n8n Community Edition
 
-Responsibilities:
+Responsabilidades:
 
-- Batch expiration alerts.
-- Inventory shortage alerts.
-- Shipment delay notifications.
-- Operational report generation.
-- Human approval workflows.
-- Integration event handling.
-- Workflow execution monitoring.
-- Retry and failure handling.
+- Alertas de vencimento de lotes.
+- Alertas de ruptura de estoque.
+- Notificações de atrasos nas remessas.
+- Geração de relatórios operacionais.
+- Fluxos de aprovação humana.
+- Processamento de eventos de integração.
+- Monitoramento da execução dos workflows.
+- Tratamento de falhas e novas tentativas.
 
-All workflows execute locally.
+Todos os workflows são executados localmente.
 
-External paid integrations are prohibited.
+Integrações externas pagas são proibidas.
 
-Notifications are delivered through local application
-interfaces or simulated external channels.
+As notificações são entregues pela interface da
+aplicação ou por canais externos simulados.
 
-### 3.8 Infrastructure
+### 3.8 Infraestrutura
 
-Technologies:
+Tecnologias:
 
 - Docker
 - Docker Compose
 - Terraform
 - GitHub Actions
 
-Responsibilities:
+Responsabilidades:
 
-- Local service orchestration.
-- Reproducible environments.
-- Infrastructure configuration.
-- Automated validation.
-- Continuous integration.
-- Cloud architecture documentation.
+- Orquestração dos serviços locais.
+- Ambientes reproduzíveis.
+- Configuração da infraestrutura.
+- Validação automatizada.
+- Integração contínua.
+- Documentação da arquitetura em nuvem.
 
-Terraform definitions may describe future Google
-Cloud infrastructure.
+As definições Terraform poderão descrever uma
+infraestrutura futura no Google Cloud.
 
-No paid cloud resources will be provisioned.
+Nenhum recurso em nuvem que gere cobranças será
+provisionado.
 
-Cloud infrastructure definitions are not considered
-production-validated without an actual deployment.
+As definições de infraestrutura em nuvem não serão
+consideradas validadas em produção sem implantação real.
 
-## 4. Communication Architecture
+## 4. Arquitetura de comunicação
 
-### Frontend to Backend
+### Front-end para back-end
 
-Protocol: HTTP/REST
+Protocolo: HTTP/REST.
 
-Format: JSON
+Formato: JSON.
 
-Authentication: authenticated application sessions
-or validated access tokens.
+Autenticação: sessões autenticadas da aplicação
+ou tokens de acesso validados.
 
-### Backend to PostgreSQL
+### Back-end para PostgreSQL
 
-Protocol: PostgreSQL connection.
+Protocolo: conexão PostgreSQL.
 
-Access: Prisma and controlled native SQL.
+Acesso: Prisma e SQL nativo controlado.
 
-Security: database roles, tenant context, RLS,
-and transaction boundaries.
+Segurança: funções do banco de dados, contexto da
+empresa cliente, RLS e limites transacionais.
 
-### Data Engineering to PostgreSQL
+### Engenharia de dados para PostgreSQL
 
-Protocol: PostgreSQL connection.
+Protocolo: conexão PostgreSQL.
 
-Access: dedicated database roles with limited
-permissions.
+Acesso: funções dedicadas do banco de dados com
+permissões limitadas.
 
-Responsibilities: ingestion, transformation,
-aggregation, and analytical processing.
+Responsabilidades: ingestão, transformação,
+agregação e processamento analítico.
 
-### AI Assistant to Operational Tools
+### Assistente de IA para ferramentas operacionais
 
-Protocol: MCP and internal service interfaces.
+Protocolo: MCP e interfaces internas de serviço.
 
-Access: approved tenant-aware tools.
+Acesso: ferramentas autorizadas que respeitam
+o contexto da empresa cliente.
 
-Default behavior: read-only.
+Comportamento padrão: somente leitura.
 
-Sensitive operations: explicit human approval.
+Operações sensíveis: aprovação humana explícita.
 
-### Backend to Automation
+### Back-end para automação
 
-Protocol: HTTP webhooks and transactional
-outbox events.
+Protocolo: webhooks HTTP e eventos Transactional Outbox.
 
-Reliability: retries, idempotency, and execution logs.
+Confiabilidade: novas tentativas, idempotência
+e registros de execução.
 
-### External Integrations
+### Integrações externas
 
-Protocol: simulated REST APIs and webhooks.
+Protocolo: APIs REST e webhooks simulados.
 
-Integration categories:
+Categorias de integração:
 
 - Marketplaces.
-- E-commerce platforms.
-- ERP systems.
-- Shipping carriers.
+- Plataformas de comércio eletrônico.
+- Sistemas ERP.
+- Transportadoras.
 
-No proprietary credentials or real external
-transactions are required.
+Nenhuma credencial proprietária ou transação
+externa real é necessária.
 
-## 5. Operational Event Flow
+## 5. Fluxo de eventos operacionais
 
-1. A simulated marketplace submits an order.
-2. The backend validates the incoming event.
-3. Idempotency rules prevent duplicate processing.
-4. Inventory availability is verified.
-5. Eligible batches are allocated using FEFO.
-6. The order enters the picking workflow.
-7. Packaging rules and kit requirements are applied.
-8. Quality inspection validates the order.
-9. Shipping options are evaluated.
-10. The order is dispatched.
-11. Tracking events update shipment status.
-12. Analytical pipelines process operational data.
-13. Machine learning identifies operational risks.
-14. Automation workflows generate alerts.
-15. The AI assistant provides evidence-based insights.
+1. Um marketplace simulado envia um pedido.
+2. O back-end valida o evento recebido.
+3. Regras de idempotência impedem duplicidades.
+4. A disponibilidade de estoque é verificada.
+5. Lotes elegíveis são alocados utilizando FEFO.
+6. O pedido entra no processo de separação.
+7. Regras de embalagem e requisitos de kits são aplicados.
+8. A inspeção de qualidade valida o pedido.
+9. As opções de transporte são avaliadas.
+10. O pedido é expedido.
+11. Eventos de rastreamento atualizam o status da remessa.
+12. Pipelines analíticos processam os dados operacionais.
+13. Modelos preditivos identificam riscos operacionais.
+14. Workflows de automação geram alertas.
+15. O assistente de IA fornece análises fundamentadas
+    em evidências.
 
-## 6. Security Architecture
+## 6. Arquitetura de segurança
 
-Security controls include:
+Controles de segurança:
 
-- Authentication.
-- Role-based access control.
-- PostgreSQL row-level security.
-- Tenant-aware database operations.
-- Least-privilege database roles.
-- Input validation.
-- Password hashing.
-- Secret management.
-- Audit logging.
-- Controlled AI tool access.
-- Human approval for sensitive actions.
+- Autenticação.
+- Controle de acesso baseado em funções.
+- Segurança em nível de linha no PostgreSQL.
+- Operações de banco contextualizadas por empresa.
+- Funções de banco com privilégios mínimos.
+- Validação dos dados de entrada.
+- Armazenamento de senhas por hash.
+- Gerenciamento de segredos.
+- Registros de auditoria.
+- Acesso controlado às ferramentas de IA.
+- Aprovação humana para ações sensíveis.
 
-Application database roles must not bypass RLS.
+As funções utilizadas pela aplicação não devem
+possuir privilégios que permitam ignorar o RLS.
 
-Tenant context must be established and validated
-within appropriate transaction boundaries.
+O contexto da empresa cliente deve ser estabelecido
+e validado dentro dos limites transacionais apropriados.
 
-## 7. Repository Structure
+## 7. Estrutura do repositório
 
-fulfillment-intelligence-hub/
-  apps/
-    web/
-    api/
-  services/
-    data-engineering/
-    machine-learning/
-    ai/
-    mcp/
-  packages/
-    shared/
-    database/
-  automation/
-    n8n/
-  infrastructure/
-    docker/
-    terraform/
-  data/
-    synthetic/
-  tests/
-    integration/
-    e2e/
-  docs/
-    specifications/
-    architecture/
-    adr/
-  scripts/
-  .github/
-    workflows/
-  README.md
-  .gitignore
-  .env.example
-  compose.yaml
+    fulfillment-intelligence-hub/
+      apps/
+        web/
+        api/
+      services/
+        data-engineering/
+        machine-learning/
+        ai/
+        mcp/
+      packages/
+        shared/
+        database/
+      automation/
+        n8n/
+      infrastructure/
+        docker/
+        terraform/
+      data/
+        synthetic/
+      tests/
+        integration/
+        e2e/
+      docs/
+        specifications/
+        architecture/
+        adr/
+      scripts/
+      .github/
+        workflows/
+      README.md
+      .gitignore
+      .env.example
+      compose.yaml
 
-This structure represents the planned repository
-organization.
+Esta estrutura representa a organização planejada
+do repositório.
 
-Directories will be introduced incrementally as
-their corresponding components are implemented.
+Os diretórios serão introduzidos progressivamente,
+conforme seus componentes forem implementados.
 
-## 8. Testing Strategy
+## 8. Estratégia de testes
 
-### Unit Testing
+### Testes unitários
 
-Tools:
+Ferramentas:
 
 - Vitest
 - Pytest
 
-Scope:
+Escopo:
 
-- Business rules.
-- Validation schemas.
-- Data transformations.
-- Inventory calculations.
-- Model utilities.
+- Regras de negócio.
+- Schemas de validação.
+- Transformações de dados.
+- Cálculos de estoque.
+- Funções auxiliares dos modelos.
 
-### Integration Testing
+### Testes de integração
 
-Scope:
+Escopo:
 
-- REST API behavior.
-- Database transactions.
-- Tenant isolation.
-- Row-level security.
-- Event processing.
-- Workflow execution.
-- AI tool execution.
+- Comportamento das APIs REST.
+- Transações do banco de dados.
+- Isolamento entre empresas.
+- Segurança em nível de linha.
+- Processamento de eventos.
+- Execução dos workflows.
+- Execução das ferramentas de IA.
 
-### End-to-End Testing
+### Testes de ponta a ponta
 
-Tool:
+Ferramenta:
 
 - Playwright
 
-Scope:
+Escopo:
 
-- Authentication.
-- Order creation.
-- Inventory management.
-- Quality inspection.
-- Shipment processing.
-- Dashboard interaction.
-- AI assistant interaction.
+- Autenticação.
+- Criação de pedidos.
+- Gestão de estoque.
+- Inspeção de qualidade.
+- Processamento de remessas.
+- Interação com dashboards.
+- Interação com o assistente de IA.
 
-## 9. Observability
+## 9. Observabilidade
 
-The platform must provide:
+A plataforma deve disponibilizar:
 
-- Structured application logs.
-- Request identifiers.
-- Integration event identifiers.
-- Data pipeline execution records.
-- Workflow execution history.
-- AI interaction logs.
-- Model latency metrics.
-- Operational audit trails.
+- Logs estruturados da aplicação.
+- Identificadores de requisições.
+- Identificadores de eventos de integração.
+- Registros de execução dos pipelines de dados.
+- Histórico de execução dos workflows.
+- Registros de interações com a IA.
+- Métricas de latência dos modelos.
+- Trilhas de auditoria operacional.
 
-Sensitive information must not be exposed in logs.
+Informações sensíveis não devem ser expostas nos logs.
 
-## 10. Cost Management
+## 10. Gestão de custos
 
-Project budget: BRL 0.00.
+Orçamento do projeto: R$ 0,00.
 
-The architecture must operate without:
+A arquitetura deve funcionar sem:
 
-- Paid AI APIs.
-- Paid cloud infrastructure.
-- Paid automation subscriptions.
-- Paid database services.
-- Paid monitoring services.
+- APIs pagas de inteligência artificial.
+- Infraestrutura paga em nuvem.
+- Assinaturas pagas de automação.
+- Serviços pagos de banco de dados.
+- Serviços pagos de monitoramento.
 
-All essential services must support local execution.
+Todos os serviços essenciais devem permitir
+execução local.
 
-GitHub-hosted automation must remain within
-available free usage allowances.
+As automações hospedadas no GitHub devem permanecer
+dentro das condições de utilização gratuita.
 
-## 11. Architecture Decisions
+## 11. Decisões arquiteturais
 
-Significant architectural decisions are documented
-using Architecture Decision Records (ADRs).
+Decisões arquiteturais significativas são documentadas
+por meio de Architecture Decision Records (ADRs).
 
-Each ADR includes:
+Cada ADR contém:
 
-- Context.
-- Decision.
-- Alternatives.
-- Consequences.
+- Contexto.
+- Decisão.
+- Alternativas consideradas.
+- Justificativa.
+- Consequências.
+- Validação.
 - Status.
 
-## 12. Architecture Limitations
+## 12. Limitações da arquitetura
 
-- Synthetic data does not represent actual
-  commercial operational performance.
-- Local AI performance depends on available hardware.
-- External integrations are simulated.
-- Cloud infrastructure is not deployed.
-- Regulatory workflows do not constitute official
-  compliance certification.
+- Dados sintéticos não representam o desempenho
+  operacional de empresas reais.
+- O desempenho da IA local depende do hardware disponível.
+- Integrações externas são simuladas.
+- A infraestrutura em nuvem não está implantada.
+- Processos regulatórios não constituem certificação
+  oficial de conformidade.
 
-These limitations must remain visible in the
-project documentation.
+Essas limitações devem permanecer explícitas na
+documentação do projeto.
