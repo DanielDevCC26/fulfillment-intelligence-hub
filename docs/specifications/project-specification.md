@@ -246,25 +246,25 @@ operacional unificado.
 
 ## 6. Stack tecnológica
 
-| Camada | Tecnologia |
-| --- | --- |
-| Front-end | React, Next.js, TypeScript |
-| Back-end | Node.js, Fastify, TypeScript |
-| Banco de dados | PostgreSQL |
-| ORM | Prisma |
-| Validação | Zod |
-| Engenharia de dados | Python, Pandas, SQL |
-| Aprendizado de máquina | Scikit-learn |
-| IA generativa | Ollama, AI SDK |
-| Ferramentas para agentes | Model Context Protocol |
-| Automação | n8n Community Edition |
-| Autorização | RBAC, PostgreSQL RLS |
-| Integração de eventos | Transactional Outbox |
-| Infraestrutura | Docker, Terraform |
-| CI/CD | GitHub Actions |
-| Testes | Vitest, Playwright, Pytest |
-| Versionamento | Git, GitHub |
-| Ambiente de desenvolvimento | VS Code, PowerShell |
+| Camada                      | Tecnologia                   |
+| --------------------------- | ---------------------------- |
+| Front-end                   | React, Next.js, TypeScript   |
+| Back-end                    | Node.js, Fastify, TypeScript |
+| Banco de dados              | PostgreSQL                   |
+| ORM                         | Prisma                       |
+| Validação                   | Zod                          |
+| Engenharia de dados         | Python, Pandas, SQL          |
+| Aprendizado de máquina      | Scikit-learn                 |
+| IA generativa               | Ollama, AI SDK               |
+| Ferramentas para agentes    | Model Context Protocol       |
+| Automação                   | n8n Community Edition        |
+| Autorização                 | RBAC, PostgreSQL RLS         |
+| Integração de eventos       | Transactional Outbox         |
+| Infraestrutura              | Docker, Terraform            |
+| CI/CD                       | GitHub Actions               |
+| Testes                      | Vitest, Playwright, Pytest   |
+| Versionamento               | Git, GitHub                  |
+| Ambiente de desenvolvimento | VS Code, PowerShell          |
 
 ## 7. Arquitetura de dados
 
@@ -308,13 +308,13 @@ analítico.
 
 ## 9. Indicadores-chave de desempenho
 
-| Indicador | Meta de referência |
-| --- | --- |
-| Assertividade dos pedidos | 99,6% |
-| Pedidos expedidos em até 24 horas | 92% |
-| Expedições de produtos vencidos | 0 |
-| Acessos indevidos entre empresas | 0 |
-| Pedidos duplicados por eventos repetidos | 0 |
+| Indicador                                | Meta de referência |
+| ---------------------------------------- | ------------------ |
+| Assertividade dos pedidos                | 99,6%              |
+| Pedidos expedidos em até 24 horas        | 92%                |
+| Expedições de produtos vencidos          | 0                  |
+| Acessos indevidos entre empresas         | 0                  |
+| Pedidos duplicados por eventos repetidos | 0                  |
 
 As metas são referências para a operação simulada,
 não resultados comprovados da plataforma desenvolvida.

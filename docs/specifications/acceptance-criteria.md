@@ -505,27 +505,27 @@ e o isolamento de dados entre empresas.
 
 ## 4. Matriz de rastreabilidade
 
-| Requisito | Critérios | Validação | Status |
-| --- | --- | --- | --- |
-| RF-01 | CA-01.01 a CA-01.04 | Integração e segurança | Pendente |
-| RF-02 | CA-02.01 a CA-02.04 | Unitário e integração | Pendente |
-| RF-03 | CA-03.01 a CA-03.05 | Unitário e integração | Pendente |
-| RF-04 | CA-04.01 a CA-04.06 | Integração e E2E | Pendente |
-| RF-05 | CA-05.01 a CA-05.05 | Integração | Pendente |
-| RF-06 | CA-06.01 a CA-06.05 | Unitário e integração | Pendente |
-| RF-07 | CA-07.01 a CA-07.05 | Integração e E2E | Pendente |
-| RF-08 | CA-08.01 a CA-08.04 | Integração e E2E | Pendente |
-| RF-09 | CA-09.01 a CA-09.05 | SQL, pipelines e E2E | Pendente |
-| RF-10 | CA-10.01 a CA-10.05 | Pytest e avaliação | Pendente |
-| RF-11 | CA-11.01 a CA-11.08 | Segurança e avaliação | Pendente |
-| RF-12 | CA-12.01 a CA-12.07 | Integração e workflows | Pendente |
-| RNF-01 | Segurança | Testes de segurança | Pendente |
-| RNF-02 | Confiabilidade | Testes transacionais | Pendente |
-| RNF-03 | Manutenibilidade | Revisão e análise estática | Pendente |
-| RNF-04 | Testabilidade | Suítes automatizadas | Pendente |
-| RNF-05 | Usabilidade | Playwright e revisão manual | Pendente |
-| RNF-06 | Observabilidade | Inspeção de logs | Pendente |
-| RNF-07 | Portabilidade | Instalação reproduzível | Pendente |
+| Requisito | Critérios           | Validação                   | Status   |
+| --------- | ------------------- | --------------------------- | -------- |
+| RF-01     | CA-01.01 a CA-01.04 | Integração e segurança      | Pendente |
+| RF-02     | CA-02.01 a CA-02.04 | Unitário e integração       | Pendente |
+| RF-03     | CA-03.01 a CA-03.05 | Unitário e integração       | Pendente |
+| RF-04     | CA-04.01 a CA-04.06 | Integração e E2E            | Pendente |
+| RF-05     | CA-05.01 a CA-05.05 | Integração                  | Pendente |
+| RF-06     | CA-06.01 a CA-06.05 | Unitário e integração       | Pendente |
+| RF-07     | CA-07.01 a CA-07.05 | Integração e E2E            | Pendente |
+| RF-08     | CA-08.01 a CA-08.04 | Integração e E2E            | Pendente |
+| RF-09     | CA-09.01 a CA-09.05 | SQL, pipelines e E2E        | Pendente |
+| RF-10     | CA-10.01 a CA-10.05 | Pytest e avaliação          | Pendente |
+| RF-11     | CA-11.01 a CA-11.08 | Segurança e avaliação       | Pendente |
+| RF-12     | CA-12.01 a CA-12.07 | Integração e workflows      | Pendente |
+| RNF-01    | Segurança           | Testes de segurança         | Pendente |
+| RNF-02    | Confiabilidade      | Testes transacionais        | Pendente |
+| RNF-03    | Manutenibilidade    | Revisão e análise estática  | Pendente |
+| RNF-04    | Testabilidade       | Suítes automatizadas        | Pendente |
+| RNF-05    | Usabilidade         | Playwright e revisão manual | Pendente |
+| RNF-06    | Observabilidade     | Inspeção de logs            | Pendente |
+| RNF-07    | Portabilidade       | Instalação reproduzível     | Pendente |
 
 ## 5. Evidências de validação
 

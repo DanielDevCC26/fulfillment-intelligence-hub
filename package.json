@@ -2,6 +2,7 @@
   "name": "fulfillment-intelligence-hub",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Plataforma de inteligência logística, gestão de fulfillment, automação e inteligência artificial.",
   "author": "Daniel Gonçalves Santana",
   "workspaces": [
@@ -29,5 +30,30 @@
   "bugs": {
     "url": "https://github.com/DanielDevCC26/fulfillment-intelligence-hub/issues"
   },
-  "homepage": "https://github.com/DanielDevCC26/fulfillment-intelligence-hub#readme"
+  "homepage": "https://github.com/DanielDevCC26/fulfillment-intelligence-hub#readme",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:python": "python -m ruff check .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:python": "python -m ruff format .",
+    "format:python:check": "python -m ruff format --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:python": "python -m pytest",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report",
+    "test:all": "npm run test && npm run test:python && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.8",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
 }

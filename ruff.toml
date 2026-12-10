@@ -1,0 +1,28 @@
+target-version = "py312"
+line-length = 100
+indent-width = 4
+
+extend-exclude = [
+    ".venv",
+    "node_modules",
+    "data/synthetic",
+    ".terraform",
+    "build",
+    "dist",
+]
+
+[lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

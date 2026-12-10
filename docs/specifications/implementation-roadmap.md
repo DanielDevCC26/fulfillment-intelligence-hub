@@ -297,14 +297,14 @@ Entregável: projeto de portfólio completo.
 
 ## 3. Cronograma de referência
 
-| Data | Fases planejadas |
-| --- | --- |
-| 08/12/2026 | Fases 01, 02 e 03 |
-| 09/12/2026 | Fases 04, 05 e 06 |
-| 10/12/2026 | Continuação da fase 06 e fase 07 |
-| 11/12/2026 | Fases 08, 09 e 10 |
+| Data       | Fases planejadas                       |
+| ---------- | -------------------------------------- |
+| 08/12/2026 | Fases 01, 02 e 03                      |
+| 09/12/2026 | Fases 04, 05 e 06                      |
+| 10/12/2026 | Continuação da fase 06 e fase 07       |
+| 11/12/2026 | Fases 08, 09 e 10                      |
 | 12/12/2026 | Continuação da fase 10 e fases 11 e 12 |
-| 13/12/2026 | Fases 13 e 14, validação final |
+| 13/12/2026 | Fases 13 e 14, validação final         |
 
 O cronograma representa uma meta de planejamento,
 não uma garantia de conclusão.
@@ -348,18 +348,18 @@ e associados a alterações verificáveis.
 
 ## 6. Gestão de riscos
 
-| Risco | Estratégia de mitigação |
-| --- | --- |
-| Prazo insuficiente | Revisar estimativas sem reduzir escopo automaticamente |
-| Limitação de hardware | Avaliar recursos antes de selecionar modelos locais |
-| Incompatibilidade de dependências | Fixar versões e validar instalações |
-| Vazamento de dados entre empresas | Implementar RBAC, RLS e testes |
-| Inconsistência de estoque | Utilizar transações e constraints |
-| Duplicação de eventos | Implementar idempotência e Outbox |
-| Respostas incorretas da IA | Validar schemas, evidências e ferramentas |
-| Métricas preditivas artificiais | Documentar limitações dos dados sintéticos |
-| Custos inesperados | Proibir provisionamento faturável |
-| Exposição de credenciais | Utilizar variáveis de ambiente e revisão do Git |
+| Risco                             | Estratégia de mitigação                                |
+| --------------------------------- | ------------------------------------------------------ |
+| Prazo insuficiente                | Revisar estimativas sem reduzir escopo automaticamente |
+| Limitação de hardware             | Avaliar recursos antes de selecionar modelos locais    |
+| Incompatibilidade de dependências | Fixar versões e validar instalações                    |
+| Vazamento de dados entre empresas | Implementar RBAC, RLS e testes                         |
+| Inconsistência de estoque         | Utilizar transações e constraints                      |
+| Duplicação de eventos             | Implementar idempotência e Outbox                      |
+| Respostas incorretas da IA        | Validar schemas, evidências e ferramentas              |
+| Métricas preditivas artificiais   | Documentar limitações dos dados sintéticos             |
+| Custos inesperados                | Proibir provisionamento faturável                      |
+| Exposição de credenciais          | Utilizar variáveis de ambiente e revisão do Git        |
 
 ## 7. Controle de mudanças
 

@@ -1,0 +1,37 @@
+# Dependências
+**/node_modules/
+**/.venv/
+
+# Arquivos gerados
+**/dist/
+**/build/
+**/.next/
+**/coverage/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+
+# Controle de versão
+.git/
+**/.gitkeep
+
+# Arquivos sensíveis
+**/.env
+**/.env.*
+**/secrets/
+
+# Infraestrutura
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+
+# Arquivos de dependências
+package-lock.json
+
+# Dados sintéticos
+data/synthetic/
+
+# Arquivos temporários
+**/*.log
+**/tmp/
+**/temp/
