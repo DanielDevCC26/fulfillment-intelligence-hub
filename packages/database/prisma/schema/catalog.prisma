@@ -1,0 +1,213 @@
+enum ProductStatus {
+  ACTIVE
+  INACTIVE
+  DISCONTINUED
+
+  @@schema("operational")
+}
+
+enum ProductBatchStatus {
+  AVAILABLE
+  QUARANTINED
+  BLOCKED
+  EXPIRED
+  DEPLETED
+
+  @@schema("operational")
+}
+
+enum RegulatoryDocumentStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  PENDING
+
+  @@schema("operational")
+}
+
+model Brand {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  name        String    @db.VarChar(200)
+  code        String    @db.VarChar(100)
+  description String?   @db.Text
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  tenant             Tenant              @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  products           Product[]
+  packagingMaterials PackagingMaterial[]
+  packagingRules     PackagingRule[]
+  giftRules          GiftRule[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@map("brands")
+  @@schema("operational")
+}
+
+model ProductCategory {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  parentId    String?   @map("parent_id") @db.Uuid
+  name        String    @db.VarChar(150)
+  code        String    @db.VarChar(100)
+  description String?   @db.Text
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(3)
+
+  tenant   Tenant            @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  parent   ProductCategory?  @relation("CategoryHierarchy", fields: [tenantId, parentId], references: [tenantId, id], onDelete: Restrict)
+  children ProductCategory[] @relation("CategoryHierarchy")
+  products Product[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, parentId])
+  @@map("product_categories")
+  @@schema("operational")
+}
+
+model Product {
+  id                     String        @id @default(uuid()) @db.Uuid
+  tenantId               String        @map("tenant_id") @db.Uuid
+  brandId                String        @map("brand_id") @db.Uuid
+  categoryId             String        @map("category_id") @db.Uuid
+  name                   String        @db.VarChar(250)
+  code                   String        @db.VarChar(100)
+  description            String?       @db.Text
+  status                 ProductStatus @default(ACTIVE)
+  requiresBatch          Boolean       @default(true) @map("requires_batch")
+  requiresExpiration     Boolean       @default(true) @map("requires_expiration")
+  requiresQualityCheck   Boolean       @default(true) @map("requires_quality_check")
+  requiresRegulatoryDocs Boolean       @default(false) @map("requires_regulatory_docs")
+  minimumShelfLifeDays   Int           @default(0) @map("minimum_shelf_life_days")
+  expirationAlertDays    Int           @default(90) @map("expiration_alert_days")
+  storageInstructions    String?       @map("storage_instructions") @db.Text
+  createdAt              DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt              DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt              DateTime?     @map("deleted_at") @db.Timestamptz(3)
+
+  tenant              Tenant               @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  brand               Brand                @relation(fields: [tenantId, brandId], references: [tenantId, id], onDelete: Restrict)
+  category            ProductCategory      @relation(fields: [tenantId, categoryId], references: [tenantId, id], onDelete: Restrict)
+  variants            ProductVariant[]
+  regulatoryDocuments RegulatoryDocument[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, brandId])
+  @@index([tenantId, categoryId])
+  @@index([tenantId, status])
+  @@map("products")
+  @@schema("operational")
+}
+
+model ProductVariant {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  productId     String        @map("product_id") @db.Uuid
+  sku           String        @db.VarChar(100)
+  barcode       String?       @db.VarChar(50)
+  name          String        @db.VarChar(200)
+  attributes    Json?         @db.JsonB
+  status        ProductStatus @default(ACTIVE)
+  unitOfMeasure String        @default("UN") @map("unit_of_measure") @db.VarChar(20)
+  weightGrams   Decimal?      @map("weight_grams") @db.Decimal(12, 3)
+  widthCm       Decimal?      @map("width_cm") @db.Decimal(10, 3)
+  heightCm      Decimal?      @map("height_cm") @db.Decimal(10, 3)
+  lengthCm      Decimal?      @map("length_cm") @db.Decimal(10, 3)
+  unitCost      Decimal?      @map("unit_cost") @db.Decimal(14, 4)
+  currency      String        @default("BRL") @db.Char(3)
+  reorderPoint  Int           @default(0) @map("reorder_point")
+  safetyStock   Int           @default(0) @map("safety_stock")
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt     DateTime?     @map("deleted_at") @db.Timestamptz(3)
+
+  product              Product               @relation(fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  batches              ProductBatch[]
+  inboundShipmentItems InboundShipmentItem[]
+  orderItems           OrderItem[]
+  kit                  Kit?
+  kitComponents        KitComponent[]
+  packagingMaterial    PackagingMaterial?
+  giftRules            GiftRule[]
+  giftAllocations      GiftAllocation[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, sku])
+  @@unique([tenantId, barcode])
+  @@index([tenantId, productId])
+  @@index([tenantId, status])
+  @@map("product_variants")
+  @@schema("operational")
+}
+
+model ProductBatch {
+  id                String             @id @default(uuid()) @db.Uuid
+  tenantId          String             @map("tenant_id") @db.Uuid
+  variantId         String             @map("variant_id") @db.Uuid
+  batchCode         String             @map("batch_code") @db.VarChar(100)
+  manufacturingDate DateTime?          @map("manufacturing_date") @db.Date
+  expirationDate    DateTime?          @map("expiration_date") @db.Date
+  receivedAt        DateTime           @default(now()) @map("received_at") @db.Timestamptz(3)
+  status            ProductBatchStatus @default(QUARANTINED)
+  supplierReference String?            @map("supplier_reference") @db.VarChar(150)
+  blockedReason     String?            @map("blocked_reason") @db.Text
+  notes             String?            @db.Text
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  variant              ProductVariant        @relation(fields: [tenantId, variantId], references: [tenantId, id], onDelete: Restrict)
+  regulatoryDocuments  RegulatoryDocument[]
+  inventoryBalances    InventoryBalance[]
+  inventoryMovements   InventoryMovement[]
+  inboundShipmentItems InboundShipmentItem[]
+  inventoryCountItems  InventoryCountItem[]
+  pickingTaskItems     PickingTaskItem[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, variantId, id])
+  @@unique([tenantId, variantId, batchCode])
+  @@index([tenantId, variantId, status, expirationDate, receivedAt])
+  @@index([tenantId, expirationDate])
+  @@index([tenantId, status])
+  @@map("product_batches")
+  @@schema("operational")
+}
+
+model RegulatoryDocument {
+  id                String                   @id @default(uuid()) @db.Uuid
+  tenantId          String                   @map("tenant_id") @db.Uuid
+  productId         String?                  @map("product_id") @db.Uuid
+  batchId           String?                  @map("batch_id") @db.Uuid
+  documentType      String                   @map("document_type") @db.VarChar(100)
+  documentReference String                   @map("document_reference") @db.VarChar(200)
+  issuingAuthority  String?                  @map("issuing_authority") @db.VarChar(200)
+  issuedAt          DateTime?                @map("issued_at") @db.Date
+  expiresAt         DateTime?                @map("expires_at") @db.Date
+  status            RegulatoryDocumentStatus @default(PENDING)
+  fileReference     String?                  @map("file_reference") @db.Text
+  checksum          String?                  @db.VarChar(128)
+  isSimulated       Boolean                  @default(true) @map("is_simulated")
+  notes             String?                  @db.Text
+  createdAt         DateTime                 @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime                 @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant        @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  product Product?      @relation(fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  batch   ProductBatch? @relation(fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, productId])
+  @@index([tenantId, batchId])
+  @@index([tenantId, status, expiresAt])
+  @@map("regulatory_documents")
+  @@schema("operational")
+}

@@ -62,3 +62,6 @@ blob-report/
 .coverage
 .coverage.*
 htmlcov/
+
+# Prisma generated client
+packages/database/src/generated/

@@ -1,0 +1,256 @@
+enum KitType {
+  VIRTUAL
+  PREASSEMBLED
+
+  @@schema("operational")
+}
+
+enum PackagingMaterialType {
+  BOX
+  ENVELOPE
+  PROTECTIVE_FILL
+  TAPE
+  LABEL
+  INSERT
+  BAG
+  OTHER
+
+  @@schema("operational")
+}
+
+enum CustomizationRuleStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  EXPIRED
+
+  @@schema("operational")
+}
+
+enum GiftAllocationStatus {
+  PENDING
+  RESERVED
+  PACKED
+  RELEASED
+  CANCELLED
+
+  @@schema("operational")
+}
+
+model Kit {
+  id              String   @id @default(uuid()) @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  variantId       String   @map("variant_id") @db.Uuid
+  code            String   @db.VarChar(100)
+  name            String   @db.VarChar(200)
+  description     String?  @db.Text
+  type            KitType  @default(VIRTUAL)
+  assemblyMinutes Int?     @map("assembly_minutes")
+  isActive        Boolean  @default(true) @map("is_active")
+  version         Int      @default(1)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  variant    ProductVariant @relation(fields: [tenantId, variantId], references: [tenantId, id], onDelete: Restrict)
+  components KitComponent[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, variantId])
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@map("kits")
+  @@schema("operational")
+}
+
+model KitComponent {
+  id                 String   @id @default(uuid()) @db.Uuid
+  tenantId           String   @map("tenant_id") @db.Uuid
+  kitId              String   @map("kit_id") @db.Uuid
+  componentVariantId String   @map("component_variant_id") @db.Uuid
+  quantity           Int
+  assemblySequence   Int      @default(1) @map("assembly_sequence")
+  instructions       String?  @db.Text
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  kit       Kit            @relation(fields: [tenantId, kitId], references: [tenantId, id], onDelete: Restrict)
+  component ProductVariant @relation(fields: [tenantId, componentVariantId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, kitId, componentVariantId])
+  @@index([tenantId, componentVariantId])
+  @@map("kit_components")
+  @@schema("operational")
+}
+
+model PackagingMaterial {
+  id           String                @id @default(uuid()) @db.Uuid
+  tenantId     String                @map("tenant_id") @db.Uuid
+  brandId      String?               @map("brand_id") @db.Uuid
+  variantId    String                @map("variant_id") @db.Uuid
+  code         String                @db.VarChar(100)
+  name         String                @db.VarChar(200)
+  type         PackagingMaterialType
+  description  String?               @db.Text
+  widthCm      Decimal?              @map("width_cm") @db.Decimal(10, 3)
+  heightCm     Decimal?              @map("height_cm") @db.Decimal(10, 3)
+  lengthCm     Decimal?              @map("length_cm") @db.Decimal(10, 3)
+  maxWeightKg  Decimal?              @map("max_weight_kg") @db.Decimal(12, 3)
+  isRecyclable Boolean               @default(false) @map("is_recyclable")
+  isCustomized Boolean               @default(false) @map("is_customized")
+  isActive     Boolean               @default(true) @map("is_active")
+  createdAt    DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime              @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant       Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  brand        Brand?                 @relation(fields: [tenantId, brandId], references: [tenantId, id], onDelete: Restrict)
+  variant      ProductVariant         @relation(fields: [tenantId, variantId], references: [tenantId, id], onDelete: Restrict)
+  rules        PackagingRule[]
+  consumptions PackagingConsumption[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, variantId])
+  @@unique([tenantId, code])
+  @@index([tenantId, brandId, isActive])
+  @@index([tenantId, type])
+  @@map("packaging_materials")
+  @@schema("operational")
+}
+
+model PackagingRule {
+  id                  String                  @id @default(uuid()) @db.Uuid
+  tenantId            String                  @map("tenant_id") @db.Uuid
+  brandId             String                  @map("brand_id") @db.Uuid
+  packagingMaterialId String                  @map("packaging_material_id") @db.Uuid
+  salesChannelId      String?                 @map("sales_channel_id") @db.Uuid
+  code                String                  @db.VarChar(100)
+  name                String                  @db.VarChar(200)
+  description         String?                 @db.Text
+  status              CustomizationRuleStatus @default(DRAFT)
+  priority            Int                     @default(100)
+  quantity            Int                     @default(1)
+  orderType           OrderType?              @map("order_type")
+  minimumOrderAmount  Decimal?                @map("minimum_order_amount") @db.Decimal(14, 2)
+  minimumItemQuantity Int?                    @map("minimum_item_quantity")
+  conditions          Json?                   @db.JsonB
+  instructions        String?                 @db.Text
+  isMandatory         Boolean                 @default(true) @map("is_mandatory")
+  startsAt            DateTime?               @map("starts_at") @db.Timestamptz(3)
+  endsAt              DateTime?               @map("ends_at") @db.Timestamptz(3)
+  version             Int                     @default(1)
+  createdAt           DateTime                @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime                @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  brand             Brand                  @relation(fields: [tenantId, brandId], references: [tenantId, id], onDelete: Restrict)
+  packagingMaterial PackagingMaterial      @relation(fields: [tenantId, packagingMaterialId], references: [tenantId, id], onDelete: Restrict)
+  salesChannel      SalesChannel?          @relation(fields: [tenantId, salesChannelId], references: [tenantId, id], onDelete: Restrict)
+  consumptions      PackagingConsumption[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, brandId, status, priority])
+  @@index([tenantId, status, startsAt, endsAt])
+  @@map("packaging_rules")
+  @@schema("operational")
+}
+
+model GiftRule {
+  id                  String                  @id @default(uuid()) @db.Uuid
+  tenantId            String                  @map("tenant_id") @db.Uuid
+  brandId             String                  @map("brand_id") @db.Uuid
+  giftVariantId       String                  @map("gift_variant_id") @db.Uuid
+  salesChannelId      String?                 @map("sales_channel_id") @db.Uuid
+  code                String                  @db.VarChar(100)
+  name                String                  @db.VarChar(200)
+  description         String?                 @db.Text
+  status              CustomizationRuleStatus @default(DRAFT)
+  priority            Int                     @default(100)
+  giftQuantity        Int                     @default(1) @map("gift_quantity")
+  minimumOrderAmount  Decimal?                @map("minimum_order_amount") @db.Decimal(14, 2)
+  minimumItemQuantity Int?                    @map("minimum_item_quantity")
+  maximumPerOrder     Int                     @default(1) @map("maximum_per_order")
+  campaignLimit       Int?                    @map("campaign_limit")
+  orderType           OrderType?              @map("order_type")
+  conditions          Json?                   @db.JsonB
+  startsAt            DateTime?               @map("starts_at") @db.Timestamptz(3)
+  endsAt              DateTime?               @map("ends_at") @db.Timestamptz(3)
+  version             Int                     @default(1)
+  createdAt           DateTime                @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime                @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  brand        Brand            @relation(fields: [tenantId, brandId], references: [tenantId, id], onDelete: Restrict)
+  giftVariant  ProductVariant   @relation(fields: [tenantId, giftVariantId], references: [tenantId, id], onDelete: Restrict)
+  salesChannel SalesChannel?    @relation(fields: [tenantId, salesChannelId], references: [tenantId, id], onDelete: Restrict)
+  allocations  GiftAllocation[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, brandId, status, priority])
+  @@index([tenantId, status, startsAt, endsAt])
+  @@map("gift_rules")
+  @@schema("operational")
+}
+
+model PackagingConsumption {
+  id                  String   @id @default(uuid()) @db.Uuid
+  tenantId            String   @map("tenant_id") @db.Uuid
+  orderId             String   @map("order_id") @db.Uuid
+  packingTaskId       String   @map("packing_task_id") @db.Uuid
+  packagingMaterialId String   @map("packaging_material_id") @db.Uuid
+  packagingRuleId     String?  @map("packaging_rule_id") @db.Uuid
+  inventoryMovementId String   @map("inventory_movement_id") @db.Uuid
+  quantity            Int
+  unitCost            Decimal  @map("unit_cost") @db.Decimal(14, 4)
+  totalCost           Decimal  @map("total_cost") @db.Decimal(14, 2)
+  currency            String   @default("BRL") @db.Char(3)
+  ruleSnapshot        Json?    @map("rule_snapshot") @db.JsonB
+  idempotencyKey      String   @map("idempotency_key") @db.VarChar(200)
+  consumedAt          DateTime @default(now()) @map("consumed_at") @db.Timestamptz(3)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  order             Order             @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  packingTask       PackingTask       @relation(fields: [tenantId, orderId, packingTaskId], references: [tenantId, orderId, id], onDelete: Restrict)
+  packagingMaterial PackagingMaterial @relation(fields: [tenantId, packagingMaterialId], references: [tenantId, id], onDelete: Restrict)
+  packagingRule     PackagingRule?    @relation(fields: [tenantId, packagingRuleId], references: [tenantId, id], onDelete: Restrict)
+  inventoryMovement InventoryMovement @relation(fields: [tenantId, inventoryMovementId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, inventoryMovementId])
+  @@unique([tenantId, idempotencyKey])
+  @@index([tenantId, orderId])
+  @@index([tenantId, packagingMaterialId, consumedAt])
+  @@map("packaging_consumptions")
+  @@schema("operational")
+}
+
+model GiftAllocation {
+  id             String               @id @default(uuid()) @db.Uuid
+  tenantId       String               @map("tenant_id") @db.Uuid
+  orderId        String               @map("order_id") @db.Uuid
+  orderItemId    String?              @map("order_item_id") @db.Uuid
+  giftRuleId     String               @map("gift_rule_id") @db.Uuid
+  giftVariantId  String               @map("gift_variant_id") @db.Uuid
+  quantity       Int
+  status         GiftAllocationStatus @default(PENDING)
+  ruleSnapshot   Json                 @map("rule_snapshot") @db.JsonB
+  idempotencyKey String               @map("idempotency_key") @db.VarChar(200)
+  allocatedAt    DateTime             @default(now()) @map("allocated_at") @db.Timestamptz(3)
+  reservedAt     DateTime?            @map("reserved_at") @db.Timestamptz(3)
+  packedAt       DateTime?            @map("packed_at") @db.Timestamptz(3)
+  releasedAt     DateTime?            @map("released_at") @db.Timestamptz(3)
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  order       Order          @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  orderItem   OrderItem?     @relation(fields: [tenantId, orderId, giftVariantId, orderItemId], references: [tenantId, orderId, variantId, id], onDelete: Restrict)
+  giftRule    GiftRule       @relation(fields: [tenantId, giftRuleId], references: [tenantId, id], onDelete: Restrict)
+  giftVariant ProductVariant @relation(fields: [tenantId, giftVariantId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, idempotencyKey])
+  @@index([tenantId, orderId, status])
+  @@index([tenantId, giftRuleId, status])
+  @@index([tenantId, giftVariantId])
+  @@map("gift_allocations")
+  @@schema("operational")
+}

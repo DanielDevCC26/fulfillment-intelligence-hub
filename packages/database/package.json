@@ -1,0 +1,40 @@
+{
+  "name": "@fulfillment/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Camada de persistência, modelagem e gerenciamento do banco de dados do Fulfillment Intelligence Hub.",
+  "type": "module",
+  "scripts": {
+    "db:format": "prisma format",
+    "db:validate": "prisma validate",
+    "db:generate": "prisma generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:migrate:status": "prisma migrate status",
+    "db:studio": "prisma studio"
+  },
+  "keywords": [
+    "postgresql",
+    "prisma",
+    "database",
+    "multi-tenant",
+    "fulfillment",
+    "logistics",
+    "data-engineering"
+  ],
+  "author": "Daniel Gonçalves Santana",
+  "engines": {
+    "node": ">=22.0.0 <23.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "prisma": "7.10.1"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "dotenv": "18.0.10",
+    "pg": "8.23.1"
+  }
+}

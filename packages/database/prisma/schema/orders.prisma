@@ -1,0 +1,391 @@
+enum CustomerType {
+  INDIVIDUAL
+  BUSINESS
+
+  @@schema("operational")
+}
+
+enum SalesChannelType {
+  ECOMMERCE
+  MARKETPLACE
+  ERP
+  DIRECT
+  OTHER
+
+  @@schema("operational")
+}
+
+enum OrderType {
+  B2B
+  B2C
+
+  @@schema("operational")
+}
+
+enum OrderStatus {
+  RECEIVED
+  VALIDATED
+  RESERVED
+  PICKING
+  PACKING
+  QUALITY_CHECK
+  READY_TO_SHIP
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  ON_HOLD
+
+  @@schema("operational")
+}
+
+enum OrderAddressType {
+  BILLING
+  SHIPPING
+
+  @@schema("operational")
+}
+
+enum OrderPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+
+  @@schema("operational")
+}
+
+enum PickingTaskStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+
+  @@schema("operational")
+}
+
+enum PackingTaskStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+
+  @@schema("operational")
+}
+
+model Customer {
+  id        String       @id @default(uuid()) @db.Uuid
+  tenantId  String       @map("tenant_id") @db.Uuid
+  code      String       @db.VarChar(100)
+  type      CustomerType
+  name      String       @db.VarChar(250)
+  document  String?      @db.VarChar(30)
+  email     String?      @db.VarChar(254)
+  phone     String?      @db.VarChar(30)
+  isActive  Boolean      @default(true) @map("is_active")
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+  deletedAt DateTime?    @map("deleted_at") @db.Timestamptz(3)
+
+  tenant    Tenant            @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  addresses CustomerAddress[]
+  orders    Order[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@unique([tenantId, document])
+  @@index([tenantId, type, isActive])
+  @@map("customers")
+  @@schema("operational")
+}
+
+model CustomerAddress {
+  id           String           @id @default(uuid()) @db.Uuid
+  tenantId     String           @map("tenant_id") @db.Uuid
+  customerId   String           @map("customer_id") @db.Uuid
+  type         OrderAddressType
+  label        String?          @db.VarChar(100)
+  recipient    String           @db.VarChar(250)
+  postalCode   String           @map("postal_code") @db.VarChar(20)
+  street       String           @db.VarChar(250)
+  streetNumber String           @map("street_number") @db.VarChar(30)
+  complement   String?          @db.VarChar(150)
+  district     String           @db.VarChar(150)
+  city         String           @db.VarChar(150)
+  state        String           @db.VarChar(50)
+  country      String           @default("BR") @db.Char(2)
+  isDefault    Boolean          @default(false) @map("is_default")
+  isActive     Boolean          @default(true) @map("is_active")
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  customer Customer @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, customerId, type])
+  @@map("customer_addresses")
+  @@schema("operational")
+}
+
+model SalesChannel {
+  id          String           @id @default(uuid()) @db.Uuid
+  tenantId    String           @map("tenant_id") @db.Uuid
+  code        String           @db.VarChar(100)
+  name        String           @db.VarChar(150)
+  type        SalesChannelType
+  provider    String?          @db.VarChar(100)
+  isActive    Boolean          @default(true) @map("is_active")
+  isSimulated Boolean          @default(true) @map("is_simulated")
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant         Tenant          @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  orders         Order[]
+  packagingRules PackagingRule[]
+  giftRules      GiftRule[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, type, isActive])
+  @@map("sales_channels")
+  @@schema("operational")
+}
+
+model Order {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  customerId         String        @map("customer_id") @db.Uuid
+  salesChannelId     String        @map("sales_channel_id") @db.Uuid
+  warehouseId        String        @map("warehouse_id") @db.Uuid
+  orderNumber        String        @map("order_number") @db.VarChar(100)
+  externalOrderId    String?       @map("external_order_id") @db.VarChar(150)
+  type               OrderType
+  status             OrderStatus   @default(RECEIVED)
+  priority           OrderPriority @default(NORMAL)
+  currency           String        @default("BRL") @db.Char(3)
+  subtotal           Decimal       @default(0) @db.Decimal(14, 2)
+  discountAmount     Decimal       @default(0) @map("discount_amount") @db.Decimal(14, 2)
+  shippingAmount     Decimal       @default(0) @map("shipping_amount") @db.Decimal(14, 2)
+  taxAmount          Decimal       @default(0) @map("tax_amount") @db.Decimal(14, 2)
+  totalAmount        Decimal       @default(0) @map("total_amount") @db.Decimal(14, 2)
+  receivedAt         DateTime      @default(now()) @map("received_at") @db.Timestamptz(3)
+  validatedAt        DateTime?     @map("validated_at") @db.Timestamptz(3)
+  dispatchDeadlineAt DateTime?     @map("dispatch_deadline_at") @db.Timestamptz(3)
+  deliveryDeadlineAt DateTime?     @map("delivery_deadline_at") @db.Timestamptz(3)
+  dispatchedAt       DateTime?     @map("dispatched_at") @db.Timestamptz(3)
+  deliveredAt        DateTime?     @map("delivered_at") @db.Timestamptz(3)
+  cancelledAt        DateTime?     @map("cancelled_at") @db.Timestamptz(3)
+  cancellationReason String?       @map("cancellation_reason") @db.Text
+  notes              String?       @db.Text
+  version            Int           @default(1)
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant                Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  customer              Customer               @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  salesChannel          SalesChannel           @relation(fields: [tenantId, salesChannelId], references: [tenantId, id], onDelete: Restrict)
+  warehouse             Warehouse              @relation(fields: [tenantId, warehouseId], references: [tenantId, id], onDelete: Restrict)
+  items                 OrderItem[]
+  addresses             OrderAddress[]
+  statusHistory         OrderStatusHistory[]
+  pickingTasks          PickingTask[]
+  packingTasks          PackingTask[]
+  packagingConsumptions PackagingConsumption[]
+  giftAllocations       GiftAllocation[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, warehouseId, id])
+  @@unique([tenantId, orderNumber])
+  @@unique([tenantId, salesChannelId, externalOrderId])
+  @@index([tenantId, status, receivedAt])
+  @@index([tenantId, warehouseId, status])
+  @@index([tenantId, customerId, receivedAt])
+  @@index([tenantId, status, dispatchDeadlineAt])
+  @@index([tenantId, priority, status])
+  @@map("orders")
+  @@schema("operational")
+}
+
+model OrderItem {
+  id                String   @id @default(uuid()) @db.Uuid
+  tenantId          String   @map("tenant_id") @db.Uuid
+  orderId           String   @map("order_id") @db.Uuid
+  variantId         String   @map("variant_id") @db.Uuid
+  lineNumber        Int      @map("line_number")
+  skuSnapshot       String   @map("sku_snapshot") @db.VarChar(100)
+  productName       String   @map("product_name") @db.VarChar(250)
+  quantity          Int
+  reservedQuantity  Int      @default(0) @map("reserved_quantity")
+  pickedQuantity    Int      @default(0) @map("picked_quantity")
+  packedQuantity    Int      @default(0) @map("packed_quantity")
+  shippedQuantity   Int      @default(0) @map("shipped_quantity")
+  cancelledQuantity Int      @default(0) @map("cancelled_quantity")
+  unitPrice         Decimal  @map("unit_price") @db.Decimal(14, 4)
+  discountAmount    Decimal  @default(0) @map("discount_amount") @db.Decimal(14, 2)
+  taxAmount         Decimal  @default(0) @map("tax_amount") @db.Decimal(14, 2)
+  totalAmount       Decimal  @map("total_amount") @db.Decimal(14, 2)
+  isGift            Boolean  @default(false) @map("is_gift")
+  notes             String?  @db.Text
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  order           Order             @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  variant         ProductVariant    @relation(fields: [tenantId, variantId], references: [tenantId, id], onDelete: Restrict)
+  pickingItems    PickingTaskItem[]
+  giftAllocations GiftAllocation[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, orderId, id])
+  @@unique([tenantId, orderId, variantId, id])
+  @@unique([tenantId, orderId, lineNumber])
+  @@index([tenantId, variantId])
+  @@map("order_items")
+  @@schema("operational")
+}
+
+model OrderAddress {
+  id           String           @id @default(uuid()) @db.Uuid
+  tenantId     String           @map("tenant_id") @db.Uuid
+  orderId      String           @map("order_id") @db.Uuid
+  type         OrderAddressType
+  recipient    String           @db.VarChar(250)
+  postalCode   String           @map("postal_code") @db.VarChar(20)
+  street       String           @db.VarChar(250)
+  streetNumber String           @map("street_number") @db.VarChar(30)
+  complement   String?          @db.VarChar(150)
+  district     String           @db.VarChar(150)
+  city         String           @db.VarChar(150)
+  state        String           @db.VarChar(50)
+  country      String           @default("BR") @db.Char(2)
+  phone        String?          @db.VarChar(30)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  order Order @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, orderId, type])
+  @@map("order_addresses")
+  @@schema("operational")
+}
+
+model OrderStatusHistory {
+  id             String       @id @default(uuid()) @db.Uuid
+  tenantId       String       @map("tenant_id") @db.Uuid
+  orderId        String       @map("order_id") @db.Uuid
+  previousStatus OrderStatus? @map("previous_status")
+  newStatus      OrderStatus  @map("new_status")
+  changedById    String?      @map("changed_by_id") @db.Uuid
+  source         String       @db.VarChar(100)
+  reason         String?      @db.Text
+  correlationId  String?      @map("correlation_id") @db.VarChar(100)
+  metadata       Json?        @db.JsonB
+  occurredAt     DateTime     @default(now()) @map("occurred_at") @db.Timestamptz(3)
+
+  order     Order @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  changedBy User? @relation(fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, orderId, occurredAt])
+  @@index([tenantId, newStatus, occurredAt])
+  @@map("order_status_history")
+  @@schema("operational")
+}
+
+model PickingTask {
+  id           String            @id @default(uuid()) @db.Uuid
+  tenantId     String            @map("tenant_id") @db.Uuid
+  orderId      String            @map("order_id") @db.Uuid
+  warehouseId  String            @map("warehouse_id") @db.Uuid
+  code         String            @db.VarChar(100)
+  status       PickingTaskStatus @default(PENDING)
+  priority     OrderPriority     @default(NORMAL)
+  assignedToId String?           @map("assigned_to_id") @db.Uuid
+  assignedAt   DateTime?         @map("assigned_at") @db.Timestamptz(3)
+  startedAt    DateTime?         @map("started_at") @db.Timestamptz(3)
+  completedAt  DateTime?         @map("completed_at") @db.Timestamptz(3)
+  cancelledAt  DateTime?         @map("cancelled_at") @db.Timestamptz(3)
+  notes        String?           @db.Text
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  order      Order             @relation(fields: [tenantId, warehouseId, orderId], references: [tenantId, warehouseId, id], onDelete: Restrict)
+  assignedTo User?             @relation(fields: [assignedToId], references: [id], onDelete: Restrict)
+  items      PickingTaskItem[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, orderId, warehouseId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, orderId])
+  @@index([tenantId, warehouseId, status, priority])
+  @@index([tenantId, assignedToId, status])
+  @@map("picking_tasks")
+  @@schema("operational")
+}
+
+model PickingTaskItem {
+  id                String    @id @default(uuid()) @db.Uuid
+  tenantId          String    @map("tenant_id") @db.Uuid
+  pickingTaskId     String    @map("picking_task_id") @db.Uuid
+  orderId           String    @map("order_id") @db.Uuid
+  warehouseId       String    @map("warehouse_id") @db.Uuid
+  orderItemId       String    @map("order_item_id") @db.Uuid
+  variantId         String    @map("variant_id") @db.Uuid
+  batchId           String    @map("batch_id") @db.Uuid
+  locationId        String    @map("location_id") @db.Uuid
+  reservationId     String    @map("reservation_id") @db.Uuid
+  requestedQuantity Int       @map("requested_quantity")
+  pickedQuantity    Int       @default(0) @map("picked_quantity")
+  pickedAt          DateTime? @map("picked_at") @db.Timestamptz(3)
+  divergenceReason  String?   @map("divergence_reason") @db.Text
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  pickingTask PickingTask          @relation(fields: [tenantId, orderId, warehouseId, pickingTaskId], references: [tenantId, orderId, warehouseId, id], onDelete: Restrict)
+  orderItem   OrderItem            @relation(fields: [tenantId, orderId, variantId, orderItemId], references: [tenantId, orderId, variantId, id], onDelete: Restrict)
+  batch       ProductBatch         @relation(fields: [tenantId, variantId, batchId], references: [tenantId, variantId, id], onDelete: Restrict)
+  location    StorageLocation      @relation(fields: [tenantId, warehouseId, locationId], references: [tenantId, warehouseId, id], onDelete: Restrict)
+  reservation InventoryReservation @relation(fields: [tenantId, reservationId], references: [tenantId, id], onDelete: Restrict)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, pickingTaskId])
+  @@index([tenantId, orderItemId])
+  @@index([tenantId, reservationId])
+  @@index([tenantId, batchId])
+  @@index([tenantId, locationId])
+  @@map("picking_task_items")
+  @@schema("operational")
+}
+
+model PackingTask {
+  id            String            @id @default(uuid()) @db.Uuid
+  tenantId      String            @map("tenant_id") @db.Uuid
+  orderId       String            @map("order_id") @db.Uuid
+  warehouseId   String            @map("warehouse_id") @db.Uuid
+  code          String            @db.VarChar(100)
+  status        PackingTaskStatus @default(PENDING)
+  assignedToId  String?           @map("assigned_to_id") @db.Uuid
+  packageCount  Int               @default(0) @map("package_count")
+  totalWeightKg Decimal?          @map("total_weight_kg") @db.Decimal(14, 3)
+  totalVolumeM3 Decimal?          @map("total_volume_m3") @db.Decimal(14, 6)
+  assignedAt    DateTime?         @map("assigned_at") @db.Timestamptz(3)
+  startedAt     DateTime?         @map("started_at") @db.Timestamptz(3)
+  completedAt   DateTime?         @map("completed_at") @db.Timestamptz(3)
+  cancelledAt   DateTime?         @map("cancelled_at") @db.Timestamptz(3)
+  notes         String?           @db.Text
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  order                 Order                  @relation(fields: [tenantId, warehouseId, orderId], references: [tenantId, warehouseId, id], onDelete: Restrict)
+  assignedTo            User?                  @relation(fields: [assignedToId], references: [id], onDelete: Restrict)
+  packagingConsumptions PackagingConsumption[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, orderId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, orderId])
+  @@index([tenantId, warehouseId, status])
+  @@index([tenantId, assignedToId, status])
+  @@map("packing_tasks")
+  @@schema("operational")
+}
